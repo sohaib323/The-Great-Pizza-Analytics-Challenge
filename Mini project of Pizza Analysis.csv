@@ -1,0 +1,223 @@
+Question 1,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,  select distinct(category) as Pizzas_categories from pizza_types;
+,,
+,,
+,,
+,,
+"- Question 2 Display pizza_type_id, name, and ingredients, replacing NULL ingredients with ""Missing Data"". Show first 5 rows.",,
+,,
+"select pizza_type_id,",,
+"name,",,
+"coalesce(ingredients,'missing_value') from pizza_types limit 5; ",,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com," select pizza_type_id,name,coalesce(ingredients,'missing_value') as ingredients from pizza_types limit 5; "
+,,
+,,
+,,
+-- Question 3 Check for pizzas missing a price (IS NULL).,,
+,,
+select count(*) from pizzas where price is null;,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,    select count(*) from pizzas where price is null;
+,,
+,,
+---Phase 2: Filtering & Exploration,,
+,,
+-- Question 4 Orders placed on '2015-01-01' (SELECT + WHERE).,,
+,,
+select order_id from orders where date = '2015-01-01';,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,   select order_id from orders where date = '2015-01-01';
+,,
+,,
+-Phase 2: Filtering & Exploration,,
+,,
+-- Question 5 List pizzas with price descending.,,
+,,
+"select pizza_id,price from pizzas order by price desc;",,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,"   select pizza_id,price from pizzas order by price desc;"
+,,
+,,
+ Question 6 Pizzas sold in sizes 'L' or 'XL'.,,
+,,
+select pizza_id from pizzas where size = 'L' or size= 'XL';,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,   select pizza_id from pizzas where size = 'L' or size= 'XL';
+,,
+,,
+Question 7 Pizzas priced between $15.00 and $17.00.,,
+,,
+select price from pizzas where price between 15.00 and 17.00;,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,   select price from pizzas where price between 15.00 and 17.00;
+,,
+,,
+" Question 8 Pizzas with ""Chicken"" in the name.",,
+,,
+"select pizza_type_id,name from pizza_types where category like  '%Chicken%';",,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,"  select pizza_type_id,name from pizza_types where category like  '%Chicken%';"
+,,
+,,
+,,
+Question 9 Orders on '2015-02-15' or placed after 8 PM.,,
+,,
+select *from orders where date = '2015-02-15' or time > '20:00:00';,,
+,,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,  select *from orders where date = '2015-02-15' or time > '20:00:00';
+,,
+,,
+,,
+,,
+-Question 10 Total quantity of pizzas sold (`SUM`).,,
+,,
+select sum(quantity) as total_quantity from order_details;,,
+,,
+,,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com, select sum(quantity) as total_quantity from order_details;
+,,
+,,
+,,
+,,
+-Question 11 Average pizza price (AVG).,,
+,,
+select avg(price) as average_price from pizzas;,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com, select avg(price) as average_price from pizzas;
+,,
+,,
+,,
+-Question 12 Total order value per order,,
+,,
+"select order_id,sum(quantity) as total_value from order_details group by order_id;",,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,"   select order_id,sum(quantity) as total_value from order_details group by order_id;"
+,,
+,,
+,,
+,,
+"Question 13 Total quantity sold per pizza category (JOIN, ",,
+,,
+"select pt.category,sum(od.quantity) as total_quantity from pizza_types pt",,
+join pizzas pz,,
+on,,
+pt.pizza_type_id=pz.pizza_type_id,,
+join order_details od on,,
+pz.pizza_id=od.pizza_id,,
+group by pt.category;,,
+,,
+Name,     Email Address,           AnswerQuery
+sohaib khan, skhan121999@gmail.com,"select pt.category,sum(od.quantity) as total_quantity from pizza_types pt"
+,,join pizzas pz
+,,on
+,,pt.pizza_type_id=pz.pizza_type_id
+,,join order_details od on
+,,pz.pizza_id=od.pizza_id
+,,group by pt.category;
+,,
+,,
+"--Question 14 Categories with more than 5,000 pizzas sold (HAVING).",,
+,,
+,,
+"select pt.category,sum(od.quantity) as pizza_sold from pizza_types pt",,
+join pizzas pz,,
+on,,
+pt.pizza_type_id=pz.pizza_type_id,,
+join order_details od,,
+on,,
+pz.pizza_id=od.pizza_id,,
+group by pt.category,,
+having sum(od.quantity) > 5000;,,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery                  
+sohaib khan, skhan121999@gmail.com,"select pt.category,sum(od.quantity) as pizza_sold from pizza_types pt"
+,,join pizzas pz
+,,on
+,,pt.pizza_type_id=pz.pizza_type_id
+,,join order_details od
+,,on
+,,pz.pizza_id=od.pizza_id
+,,group by pt.category
+,,having sum(od.quantity) > 5000;
+,,
+,,
+--Question 15  Pizzas never ordered (LEFT/RIGHT JOIN).,,
+,,
+SELECT ,,
+"    pz.pizza_id,",,
+"    pz.pizza_type_id,",,
+"    pz.size,",,
+    pz.price,,
+FROM pizzas pz,,
+LEFT JOIN order_details od,,
+    ON pz.pizza_id = od.pizza_id,,
+WHERE od.pizza_id IS NULL;,,
+,,
+,,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery                  
+sohaib khan, skhan121999@gmail.com,"  SELECT pz.pizza_id,pz.pizza_type_id,pz.size,pz.price FROM pizzas pz LEFT JOIN order_details odON pz.pizza_id = od.pizza_id WHERE od.pizza_id IS NULL;"
+,,
+,,
+,,
+---Question 16  Price differences between different sizes of the same pizza (SELF JOIN).,,
+,,
+"select p1.size,p1.price,p2.size,p2.price from pizzas p1",,
+join pizzas p2 on,,
+p1.pizza_type_id=p2.pizza_type_id,,
+and p1.price<p2.price,,
+"order by p1.price,p2.price;",,
+,,
+,,
+,,
+,,
+,,
+,,
+,,
+,,
+,,
+Name,     Email Address,           AnswerQuery                  
+sohaib khan, skhan121999@gmail.com,"select p1.size,p1.price,p2.size,p2.price from pizzas p1"
+,,join pizzas p2 on
+,,p1.pizza_type_id=p2.pizza_type_id
+,,and p1.price<p2.price
+,,"order by p1.price,p2.price;"
